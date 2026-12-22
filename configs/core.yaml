@@ -1,0 +1,68 @@
+experiments:
+  - experiment_name: core_fig1_gd
+    description: "Fig. 1: Чистый GD без регуляризации (параметризация статьи vs кода, alpha=0.49)"
+    seeds: [0, 1, 2]
+    defaults:
+      p: 97
+      alpha: 0.49
+      width: 512
+      operation: add
+      optimizer: gd
+      weight_decay: 0.0
+      epochs: 30000
+      eval_every: 100
+      save_weights_seed0_only: true
+    variants:
+      - {name: paper_a049, parametrization: paper, lr: 100000.0}
+      - {name: code_a049,  parametrization: code,  lr: 50.0}
+
+  - experiment_name: core_fig3_phases
+    description: "Fig. 3: Фазы и сжатие до 1 гармоники (AdamW vs GD, квадратичная активация)"
+    seeds: [0, 1, 2]
+    defaults:
+      p: 97
+      alpha: 0.49
+      width: 512
+      operation: add
+      save_weights: true
+    variants:
+      - {name: adamw_quad, parametrization: code,  optimizer: adamw, lr: 0.001,    weight_decay: 1.0, epochs: 5000,  eval_every: 20}
+      - {name: gd_quad,    parametrization: paper, optimizer: gd,    lr: 100000.0, weight_decay: 0.0, epochs: 30000, eval_every: 200}
+
+  - experiment_name: core_fig4b_width
+    description: "Fig. 4b: Малые ширины слоя N = 16..64 (Аналитика vs AdamW, alpha=0.50)"
+    seeds: [0, 1, 2]
+    defaults:
+      p: 97
+      alpha: 0.50
+      operation: add
+      parametrization: code
+    variants:
+      - {name: analytic_N16, optimizer: analytic, width: 16, epochs: 1, eval_every: 1}
+      - {name: analytic_N24, optimizer: analytic, width: 24, epochs: 1, eval_every: 1}
+      - {name: analytic_N32, optimizer: analytic, width: 32, epochs: 1, eval_every: 1}
+      - {name: analytic_N48, optimizer: analytic, width: 48, epochs: 1, eval_every: 1}
+      - {name: analytic_N64, optimizer: analytic, width: 64, epochs: 1, eval_every: 1}
+      - {name: adamw_N16,    optimizer: adamw,    width: 16, lr: 0.001, weight_decay: 1.0, epochs: 5000, eval_every: 50}
+      - {name: adamw_N24,    optimizer: adamw,    width: 24, lr: 0.001, weight_decay: 1.0, epochs: 5000, eval_every: 50}
+      - {name: adamw_N32,    optimizer: adamw,    width: 32, lr: 0.001, weight_decay: 1.0, epochs: 5000, eval_every: 50}
+      - {name: adamw_N48,    optimizer: adamw,    width: 48, lr: 0.001, weight_decay: 1.0, epochs: 5000, eval_every: 50}
+      - {name: adamw_N64,    optimizer: adamw,    width: 64, lr: 0.001, weight_decay: 1.0, epochs: 5000, eval_every: 50}
+
+  - experiment_name: core_fig5_ipr
+    description: "Fig. 5: Синхронность роста IPR (fft vs rfft) с гроккингом (alpha=0.30)"
+    seeds: [0, 1, 2]
+    defaults:
+      p: 97
+      alpha: 0.30
+      width: 512
+      operation: add
+      parametrization: code
+      optimizer: adamw
+      lr: 0.001
+      weight_decay: 1.0
+      epochs: 5000
+      eval_every: 10
+      save_weights_seed0_only: true
+    variants:
+      - {name: adamw_a030}

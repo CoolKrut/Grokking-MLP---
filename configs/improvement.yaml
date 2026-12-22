@@ -1,0 +1,39 @@
+experiment_name: imp_weight_tying
+description: "Улучшение U = V: обычная vs связанная сеть на стандартном и симметризованном сплитах + контроль (n - m)"
+seeds: [0, 1, 2]
+defaults:
+  p: 97
+  width: 512
+  operation: add
+  parametrization: code
+  optimizer: adamw
+  lr: 0.001
+  weight_decay: 1.0
+  epochs: 10000
+  eval_every: 20
+variants:
+  - {name: untied_std_a010, tie_uv: false, symmetrize_split: false, alpha: 0.10}
+  - {name: untied_std_a015, tie_uv: false, symmetrize_split: false, alpha: 0.15}
+  - {name: untied_std_a020, tie_uv: false, symmetrize_split: false, alpha: 0.20}
+  - {name: untied_std_a025, tie_uv: false, symmetrize_split: false, alpha: 0.25}
+  - {name: untied_std_a030, tie_uv: false, symmetrize_split: false, alpha: 0.30}
+
+  - {name: tied_std_a010, tie_uv: true, symmetrize_split: false, alpha: 0.10}
+  - {name: tied_std_a015, tie_uv: true, symmetrize_split: false, alpha: 0.15}
+  - {name: tied_std_a020, tie_uv: true, symmetrize_split: false, alpha: 0.20}
+  - {name: tied_std_a025, tie_uv: true, symmetrize_split: false, alpha: 0.25}
+  - {name: tied_std_a030, tie_uv: true, symmetrize_split: false, alpha: 0.30}
+
+  - {name: untied_sym_a010, tie_uv: false, symmetrize_split: true, alpha: 0.10}
+  - {name: untied_sym_a015, tie_uv: false, symmetrize_split: true, alpha: 0.15}
+  - {name: untied_sym_a020, tie_uv: false, symmetrize_split: true, alpha: 0.20}
+  - {name: untied_sym_a025, tie_uv: false, symmetrize_split: true, alpha: 0.25}
+  - {name: untied_sym_a030, tie_uv: false, symmetrize_split: true, alpha: 0.30}
+
+  - {name: tied_sym_a010, tie_uv: true, symmetrize_split: true, alpha: 0.10}
+  - {name: tied_sym_a015, tie_uv: true, symmetrize_split: true, alpha: 0.15}
+  - {name: tied_sym_a020, tie_uv: true, symmetrize_split: true, alpha: 0.20}
+  - {name: tied_sym_a025, tie_uv: true, symmetrize_split: true, alpha: 0.25}
+  - {name: tied_sym_a030, tie_uv: true, symmetrize_split: true, alpha: 0.30}
+
+  - {name: negctrl_tied_sub_a030, operation: sub, tie_uv: true, symmetrize_split: false, alpha: 0.30, epochs: 5000}

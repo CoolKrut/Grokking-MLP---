@@ -1,0 +1,57 @@
+experiments:
+  - experiment_name: h1_parametrization
+    description: "H1: Сетка lr для GD в параметризации статьи и перенос AdamW из кода в формулы статьи"
+    seeds: [0, 1, 2]
+    defaults:
+      p: 97
+      width: 512
+      operation: add
+    variants:
+      - {name: gd_paper_lr1e2,  parametrization: paper, alpha: 0.49, optimizer: gd,    lr: 100.0,    weight_decay: 0.0, epochs: 15000, eval_every: 250}
+      - {name: gd_paper_lr1e3,  parametrization: paper, alpha: 0.49, optimizer: gd,    lr: 1000.0,   weight_decay: 0.0, epochs: 15000, eval_every: 250}
+      - {name: gd_paper_lr1e4,  parametrization: paper, alpha: 0.49, optimizer: gd,    lr: 10000.0,  weight_decay: 0.0, epochs: 15000, eval_every: 250}
+      - {name: gd_paper_lr1e5,  parametrization: paper, alpha: 0.49, optimizer: gd,    lr: 100000.0, weight_decay: 0.0, epochs: 30000, eval_every: 250}
+      - {name: adamw_code_wd1,  parametrization: code,  alpha: 0.30, optimizer: adamw, lr: 0.001,    weight_decay: 1.0, epochs: 5000,  eval_every: 20}
+      - {name: adamw_paper_wd1, parametrization: paper, alpha: 0.30, optimizer: adamw, lr: 0.001,    weight_decay: 1.0, epochs: 5000,  eval_every: 20}
+
+  - experiment_name: h2_init_width
+    description: "H2: Чувствительность к масштабу инициализации s in {0.25, 1, 4} и ширине N in {32, 64, 256, 512, 1024}"
+    seeds: [0, 1, 2]
+    defaults:
+      p: 97
+      alpha: 0.30
+      operation: add
+      parametrization: code
+      optimizer: adamw
+      lr: 0.001
+      weight_decay: 1.0
+      epochs: 10000
+      eval_every: 20
+    variants:
+      - {name: scale_s025,  width: 512,  init_scale: 0.25}
+      - {name: scale_s100,  width: 512,  init_scale: 1.00}
+      - {name: scale_s400,  width: 512,  init_scale: 4.00}
+      - {name: width_N32,   width: 32,   init_scale: 1.00}
+      - {name: width_N64,   width: 64,   init_scale: 1.00}
+      - {name: width_N256,  width: 256,  init_scale: 1.00}
+      - {name: width_N512,  width: 512,  init_scale: 1.00}
+      - {name: width_N1024, width: 1024, init_scale: 1.00}
+
+  - experiment_name: h3_asymmetric
+    description: "H3: Сравнение (n+m), (n-m) и (n+3m) mod 97 и проверка утроения частоты 3*omega mod 97"
+    seeds: [0, 1, 2]
+    defaults:
+      p: 97
+      alpha: 0.30
+      width: 512
+      parametrization: code
+      optimizer: adamw
+      lr: 0.001
+      weight_decay: 1.0
+      epochs: 5000
+      eval_every: 20
+      save_weights: true
+    variants:
+      - {name: add_std,   operation: add}
+      - {name: sub_std,   operation: sub}
+      - {name: lin13_std, operation: lin13}

@@ -1,0 +1,8 @@
+# Зафиксированные версии окружения (Python 3.13, macOS arm64 / Linux CPU & CUDA T4)
+torch==2.16.0
+mlflow==3.18.2
+numpy==2.5.5
+scipy==1.18.1
+matplotlib==3.11.2
+pandas==3.1.2
+pyyaml==6.0.5

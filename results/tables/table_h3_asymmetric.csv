@@ -1,0 +1,4 @@
+variant,operation,label,n_seeds,test_acc_mean,t_grok_mean,freq_match_all_mean,freq_match_strong_mean,pruned_acc_no_dc_mean
+add_std,add,Сложение (n + m) mod 97,3,1.0,426.6666666666667,0.771484375,1.0,1.0
+sub_std,sub,Вычитание (n − m) mod 97,3,1.0,433.3333333333333,0.8040364583333334,1.0,1.0
+lin13_std,lin13,Линейная (n + 3m) mod 97,3,1.0,446.6666666666667,0.7506510416666666,1.0,1.0
