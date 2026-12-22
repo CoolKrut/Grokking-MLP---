@@ -1,6 +1,6 @@
 # Проект A2: Grokking в MLP и Фурье-структура весов
 
-Воспроизведение и проверка статьи A. Gromov, *Grokking modular arithmetic* ([arXiv:2301.02679](https://arxiv.org/abs/2301.02679); код авторов [`d-doshi/Grokking`](https://github.com/d-doshi/Grokking)) в формате курса «Глубинное обучение» (MLRC/TMLR).
+Воспроизведение и проверка статьи A. Gromov, *Grokking modular arithmetic* ([arXiv:2301.02679](https://arxiv.org/abs/2301.02679); код авторов [`d-doshi/Grokking`](https://github.com/d-doshi/Grokking)) в формате курса «Глубинное обучение».
 
 ---
 
@@ -21,7 +21,7 @@
 
 ## 2. Установка окружения и проверки
 
-Проверено на Python 3.13 (macOS Apple M3 Pro, MPS/CPU); `run.py` также работает на Linux / Google Colab T4 (`--device auto` сам выбирает `cuda` → `mps` → `cpu`):
+Проверено на Python 3.13 (macOS Apple M3 Pro, MPS/CPU); `run.py` также работает на Linux / Google Colab T4.
 
 ```bash
 python3 -m venv .venv
@@ -54,11 +54,6 @@ python3 -m venv .venv
 | **Недочёты H1–H3** (Табл. 2–4, Рис. 4–5) | `.venv/bin/python run.py --config configs/flaws.yaml --device auto --workers 1` | 51 | 21.4 мин | ~12 мин |
 | **Улучшение $U = V$** (Табл. 5, Рис. 6) | `.venv/bin/python run.py --config configs/improvement.yaml --device auto --workers 1` | 63 | 14.1 мин | ~7 мин |
 | **Итого** | Все 3 конфига (3 полных сида) | **159** | **~51.6 мин** | **~28 мин** |
-
-Сборка PDF-отчёта (`report/Grokking_MLP_Report.pdf`):
-```bash
-cd report && latexmk -pdf -interaction=nonstopmode -jobname=Grokking_MLP_Report report.tex
-```
 
 ---
 
